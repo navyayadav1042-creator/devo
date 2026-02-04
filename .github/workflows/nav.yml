@@ -1,0 +1,17 @@
+name:python test
+on:[push]
+
+job:
+    test:
+        run-on:ubuntu-latest
+    step:
+
+        -name:checkout code
+        uses:action\checkout@v4
+
+        -name:Set up python
+        uses:action\setup-python@v5
+        with:
+            python-version "3.10"
+        -name:Run test
+        run:python main.py
